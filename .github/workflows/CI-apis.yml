@@ -41,7 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: [guard]
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: ./.github/actions/setup
         with:
           install-command: yarn workspaces focus gear-js
@@ -57,14 +57,14 @@ jobs:
       vara-eth-api: ${{ steps.run.outputs.vara-eth-api }}
     steps:
       - name: Cancel Previous Runs
-        uses: styfle/cancel-workflow-action@0.13.1
+        uses: styfle/cancel-workflow-action@d07a454dad7609a92316b57b23c9ccfd4f59af66 # 0.13.1
 
       - name: 'Checkout'
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: 'Detect changes'
         id: changes
-        uses: dorny/paths-filter@v4
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4
         with:
           filters: |
             gear-api:
@@ -93,7 +93,7 @@ jobs:
     needs: ["changes"]
     if: ${{ needs.changes.outputs.gear-api == 'true' || inputs.force }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: ./.github/actions/setup
         with:
           install-command: yarn workspaces focus gear-js @gear-js/api
@@ -106,7 +106,7 @@ jobs:
     needs: ["changes"]
     if: ${{ needs.changes.outputs.vara-eth-api == 'true' || inputs.force }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: ./.github/actions/setup
         with:
           install-command: yarn workspaces focus gear-js @vara-eth/api
@@ -120,13 +120,13 @@ jobs:
     env:
       RUSTUP_HOME: /tmp/rustup_home
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: ./.github/actions/setup
         with:
           install-command: yarn workspaces focus gear-js @gear-js/api
 
       - name: Set up Rust
-        uses: gear-tech/gear/.github/actions/install-rust@master
+        uses: gear-tech/gear/.github/actions/install-rust@e0cfa720aa294fbff9beb5584fd9b1d9e54f9679 # master
 
       - name: Install Binaryen
         uses: ./.github/actions/install-binaryen
@@ -158,20 +158,20 @@ jobs:
     env:
       RUSTUP_HOME: /tmp/rustup_home
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: ./.github/actions/setup
         with:
           node-version: 24.x
           install-command: yarn workspaces focus gear-js @vara-eth/api @gear-js/api
 
       - name: Set up Rust
-        uses: gear-tech/gear/.github/actions/install-rust@master
+        uses: gear-tech/gear/.github/actions/install-rust@e0cfa720aa294fbff9beb5584fd9b1d9e54f9679 # master
 
       - name: Install Binaryen
         uses: ./.github/actions/install-binaryen
 
       - name: 'Install: Foundry'
-        uses: foundry-rs/foundry-toolchain@v1
+        uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1
         with:
           version: v1.7.0
 
@@ -201,7 +201,7 @@ jobs:
 
       - name: 'Upload vara-eth node log'
         if: failure()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: vara-eth-log
           path: apis/vara-eth/vara-eth.log
