@@ -1,4 +1,4 @@
-FROM node:24-alpine AS builder
+FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS builder
 
 WORKDIR /src
 
@@ -10,7 +10,7 @@ RUN yarn workspaces focus @vara-eth/api @vara-eth/idea-upload-code @gear-js/logg
 RUN yarn build:vara-eth-api
 RUN yarn workspace @vara-eth/idea-upload-code run build
 
-FROM node:24-alpine AS deps
+FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS deps
 
 WORKDIR /src
 
