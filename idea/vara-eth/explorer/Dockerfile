@@ -1,4 +1,4 @@
-FROM node:24-alpine AS builder
+FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS builder
 
 WORKDIR /src
 
@@ -10,7 +10,7 @@ RUN yarn workspaces focus @vara-eth/idea-indexer-db @vara-eth/idea-explorer @gea
 RUN yarn build:varaeth-idea-indexer-db
 RUN yarn build:varaeth-idea-explorer
 
-FROM node:24-alpine AS deps
+FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS deps
 WORKDIR /src
 
 RUN apk add --no-cache python3 make g++
