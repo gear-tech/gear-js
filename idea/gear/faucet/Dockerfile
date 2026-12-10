@@ -1,4 +1,4 @@
-FROM node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS builder
+FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS builder
 
 WORKDIR /src
 
@@ -7,7 +7,7 @@ COPY . .
 RUN yarn workspaces focus @gear-js/api gear-idea-faucet gear-js gear-idea-common
 RUN yarn build:gear-idea-faucet
 
-FROM node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS deps
+FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS deps
 
 WORKDIR /deps
 
@@ -21,7 +21,7 @@ COPY idea/gear/faucet/package.json idea/gear/faucet/package.json
 
 RUN yarn workspaces focus @gear-js/api gear-idea-faucet gear-js gear-idea-common --production
 
-FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:6abfcb367ebc291572c774c1592a986be2ab26a2486f73093401327495a5962a
+FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:5fdb66b60fd1637afb585b529db7d4a3c58df77d6deecae93e6fb918844497fe
 
 COPY --from=deps /deps/node_modules /src/node_modules
 COPY --from=deps /deps/apis/gear /src/apis/gear
