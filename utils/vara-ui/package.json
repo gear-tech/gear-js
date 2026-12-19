@@ -34,13 +34,13 @@
   },
   "dependencies": {
     "clsx": "2.1.1",
-    "non.geist": "2.0.1"
+    "non.geist": "2.2.0"
   },
   "devDependencies": {
     "@gear-js/frontend-configs": "*",
-    "@storybook/addon-links": "10.4.0",
-    "@storybook/addon-onboarding": "10.4.0",
-    "@storybook/react-vite": "10.4.0",
+    "@storybook/addon-links": "10.6.10",
+    "@storybook/addon-onboarding": "10.6.10",
+    "@storybook/react-vite": "10.6.10",
     "@storybook/testing-library": "0.2.2",
     "@vueless/storybook-dark-mode": "10.0.8",
     "storybook": "10.4.0"
