@@ -42,7 +42,7 @@ permissions:
 
 jobs:
   deploy:
-    uses: gear-ops/actions/.github/workflows/build-deploy.yaml@main
+    uses: gear-ops/actions/.github/workflows/build-deploy.yaml@24f313533cd0497afcd274d190948ffb836f861e # main
     with:
       app: vara-eth-idea
       env: ${{ inputs.env }}
