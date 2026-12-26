@@ -2272,9 +2272,9 @@ dependencies = [
 
 [[package]]
 name = "gstd"
-version = "1.10.0"
+version = "1.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "232fec5b812a76c016c11faceef031fbe7608bb4db07051744201a2dabff1072"
+checksum = "c5d0e9bd3194f8a50ce6c52723258a279ab95dc96afad0fd61c4786b09f24855"
 dependencies = [
  "arrayvec",
  "const_format",
@@ -2294,9 +2294,9 @@ dependencies = [
 
 [[package]]
 name = "gstd-codegen"
-version = "1.10.0"
+version = "1.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3b347d845d9fdc17b47288d082fd7001390d0652acb5d221c29a1b3f16e9a238"
+checksum = "2521a918cd6951df58c43b8882b79fd042ae4279562ea7980927007711c697c7"
 dependencies = [
  "gprimitives 1.10.0",
  "proc-macro2",
@@ -3913,9 +3913,9 @@ dependencies = [
 
 [[package]]
 name = "sails-rs"
-version = "1.0.1"
+version = "1.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f1e778eece0938206da21e5309aaedb8fa611fca473b06fe00e74e50268bdb02"
+checksum = "a5d9f08d9bfc0daa5fd685a38fe5b700ba042e661e9ce9c4360e8e4a01e72be7"
 dependencies = [
  "alloy-primitives",
  "alloy-sol-types",
