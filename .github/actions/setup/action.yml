@@ -14,7 +14,7 @@ runs:
       uses: styfle/cancel-workflow-action@0.13.1
 
     - name: Install Node.js
-      uses: actions/setup-node@v6
+      uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
       with:
         node-version: ${{ inputs.node-version }}
         cache: yarn
